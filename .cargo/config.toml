@@ -1,0 +1,15 @@
+[target.xtensa-esp32s2-none-elf]
+runner = "espflash flash --no-stub --list-all-ports --chip esp32s2 --after watchdog-reset"
+
+[env]
+DEFMT_LOG="info"
+
+[build]
+rustflags = [
+  "-C", "link-arg=-nostartfiles",
+]
+
+target = "xtensa-esp32s2-none-elf"
+
+[unstable]
+build-std = ["alloc", "core"]
